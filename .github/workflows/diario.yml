@@ -1,0 +1,94 @@
+name: Gerar vídeo diário de investimentos
+
+on:
+  schedule:
+    # Todos os dias às 11:00 UTC = 08:00 horário de Brasília (BRT)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: "Ticker específico (ex: CXSE3). Deixe vazio para pegar o próximo pendente no Google Sheets"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  gerar-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar FFmpeg e HyperFrames
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          npm install -g hyperframes
+
+      - name: Instalar Whisper (CPU), edge-tts e Google Sheets
+        run: |
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir -r requirements.txt
+
+      - name: Ler Google Sheets e gerar vídeo
+        id: build
+        env:
+          INPUT_TICKER: ${{ inputs.ticker }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 processar_fila.py
+
+      - name: Salvar MP4 e legenda como Artifact
+        if: steps.build.outputs.ticker != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.build.outputs.ticker }}
+          path: |
+            saida/${{ steps.build.outputs.ticker }}_final.mp4
+            saida/${{ steps.build.outputs.ticker }}_legenda.txt
+          retention-days: 14
+
+      - name: Enviar vídeo no Telegram (opcional)
+        if: steps.build.outputs.ticker != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TICKER: ${{ steps.build.outputs.ticker }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            CAPTION="🎬 Vídeo pronto: ${TICKER}"
+            if [ -f "saida/${TICKER}_legenda.txt" ]; then
+              CAPTION="$(cat saida/${TICKER}_legenda.txt)"
+            fi
+            curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo" \
+              -F chat_id="${TELEGRAM_CHAT_ID}" \
+              -F video="@saida/${TICKER}_final.mp4" \
+              -F caption="${CAPTION:0:1000}"
+          else
+            echo "Secrets do Telegram não configurados; vídeo disponível em Artifacts."
+          fi
+
+      - name: Atualizar status local (fallback sem Service Account)
+        if: steps.build.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pautas.json
+          git commit -m "chore: marcar ${{ steps.build.outputs.ticker }} como gerado"
+          git push
