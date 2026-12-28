@@ -256,7 +256,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Reels,Arial,44,&H00FFFFFF,&H0000BFFF,&H00041226,&HC8041226,-1,0,0,0,100,100,0,0,3,18,0,2,70,70,115,1
+Style: Reels,Arial,34,&H00FFFFFF,&H0000BFFF,&H00041226,&HC8041226,-1,0,0,0,100,100,0,0,3,12,0,2,70,70,65,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
