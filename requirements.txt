@@ -1,0 +1,4 @@
+openai-whisper
+edge-tts
+gspread
+google-auth

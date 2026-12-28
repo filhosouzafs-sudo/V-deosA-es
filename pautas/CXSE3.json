@@ -1,0 +1,85 @@
+{
+  "ticker": "CXSE3",
+  "empresa_nome": "Caixa Seguridade",
+  "empresa_titulo_html": "Caixa<br />Seguridade",
+  "periodo_badge": "Resumo Animado · Dez/2026",
+  "subtitulo_capa": "Resultados de 2026, dividendos, preço da ação e indicadores explicados para iniciantes.",
+  "pills_capa": [
+    "Lucro Recorde no 3T26",
+    "Payout ~91%",
+    "+13,8% no ano"
+  ],
+  "modelo_subtitulo": "Não é uma seguradora comum: atua como holding enxuta em joint ventures nos canais da Caixa.",
+  "segmentos": [
+    {
+      "titulo": "Seguros",
+      "descricao": "Habitacional (destaque no crédito imobiliário), Prestamista, Vida e Residencial.",
+      "metrica": "Motor principal"
+    },
+    {
+      "titulo": "Previdência",
+      "descricao": "Gestão de planos de aposentadoria e reserva de longo prazo para clientes.",
+      "metrica": "R$ 222,3 bi sob gestão"
+    },
+    {
+      "titulo": "Capitalização",
+      "descricao": "Títulos de economia programada com sorteios e alta recorrência nas agências.",
+      "metrica": "+15% receita (3T26)"
+    },
+    {
+      "titulo": "Consórcios",
+      "descricao": "Administração de grupos e corretagem digital via SuperApp Caixa.",
+      "metrica": "Receita sem dívida"
+    }
+  ],
+  "banner_modelo": "Acesso a <strong>157,2 milhões de clientes</strong> da Caixa Econômica Federal — operação leve, sem dívida líquida.",
+  "lucros_trimestrais": [
+    { "label": "1T26", "valor_bi": 1.14, "texto": "R$ 1,14 bi", "crescimento": "+13,2% a/a", "recorde": false },
+    { "label": "2T26", "valor_bi": 1.14, "texto": "R$ 1,14 bi", "crescimento": "+9,5% a/a", "recorde": false },
+    { "label": "3T26", "valor_bi": 1.18, "texto": "R$ 1,18 bi", "crescimento": "+3,7% · Recorde", "recorde": true }
+  ],
+  "lucro_12m": "R$ 4,56 bi",
+  "lpa": "R$ 1,52",
+  "lucro_nota": "Acumulado nos 9 primeiros meses de 2026: ~<strong>R$ 3,46 bilhões</strong> de lucro gerencial",
+  "dividendos": {
+    "payout_pct": 91,
+    "total_pago_ano": "R$ 3,1 bi",
+    "por_acao_12m": "R$ 1,38",
+    "yield_12m": "7,3%",
+    "nota_rodape": "*Data-ex: 05/01/2027 · Pagamento previsto: 13/01/2027 (referente ao 3T26)",
+    "pagamentos": [
+      { "mes": "Jan/26", "valor": "R$ 0,35", "proximo": false },
+      { "mes": "Mai/26", "valor": "R$ 0,33", "proximo": false },
+      { "mes": "Ago/26", "valor": "R$ 0,35", "proximo": false },
+      { "mes": "Nov/26", "valor": "R$ 0,35", "proximo": false },
+      { "mes": "Jan/27*", "valor": "R$ 0,36", "proximo": true }
+    ]
+  },
+  "acao": {
+    "subtitulo": "Evolução mensal de CXSE3: saiu de R$ 16,54 em jan/26, bateu pico em julho e fechou em R$ 18,82 (23/12).",
+    "variacao_preco": "+13,8%",
+    "variacao_preco_desc": "Só valorização da ação<br />(R$ 16,54 → R$ 18,82)",
+    "retorno_total": "+22,1%",
+    "retorno_total_desc": "Retorno total em 2026<br />(cotação + dividendos)",
+    "min_52s": 15.16,
+    "max_52s": 21.98,
+    "preco_atual": 18.82,
+    "valor_mercado": "R$ 56,46 bilhões",
+    "precos_mensais": [16.54, 18.36, 18.35, 18.09, 17.71, 19.71, 22.28, 19.34, 20.11, 21.26, 20.52, 18.82]
+  },
+  "indicadores": [
+    { "sigla": "P/L", "valor": "12,38x", "cor": "azul", "explicacao": "<strong>Preço / Lucro:</strong> o mercado paga ~12,4 anos do lucro anual atual para ser sócio da empresa." },
+    { "sigla": "P/VP", "valor": "4,03x", "cor": "laranja", "explicacao": "<strong>Preço / Patrimônio:</strong> custa 4x o valor contábil (VPA R$ 4,67) — comum em negócios de alto retorno." },
+    { "sigla": "ROE", "valor": "32,6%", "cor": "verde", "explicacao": "<strong>Retorno sobre Patrimônio:</strong> gera <strong>R$ 32,60</strong> de lucro para cada R$ 100 investidos nela." },
+    { "sigla": "DÍV. LÍQ./PL", "valor": "-0,07x", "cor": "verde", "explicacao": "<strong>Endividamento negativo:</strong> significa caixa líquido — tem mais dinheiro em caixa do que dívida!" }
+  ],
+  "fontes": "Fontes: CAIXA Notícias, Fundamentus, Status Invest, Meus Dividendos e Google Finance (dez/2026)",
+  "narracao": [
+    "Caixa Seguridade em dois mil e vinte e seis: resultados, dividendos, preço da ação e indicadores explicados de forma simples.",
+    "A empresa atua como uma holding enxuta nos canais da Caixa, lucrando com seguros, previdência, capitalização e consórcios para mais de cento e cinquenta e sete milhões de clientes.",
+    "No lucro líquido, foram um vírgula quatorze bilhão no primeiro e no segundo trimestres, e recorde de um vírgula dezoito bilhão no terceiro trimestre.",
+    "Em dividendos, ela devolve cerca de noventa e um por cento do lucro. Foram três vírgula um bilhões em dois mil e vinte e seis, com yield de sete vírgula três por cento.",
+    "Na bolsa, a ação subiu de dezesseis e cinquenta e quatro para dezoito e oitenta e dois: alta de treze vírgula oito por cento, ou vinte e dois vírgula um somando dividendos.",
+    "Nos indicadores: P sobre L de doze vírgula trinta e oito, P sobre VP de quatro vírgula zero três, ROE de trinta e dois vírgula seis por cento e mais caixa do que dívida. Conteúdo educativo."
+  ]
+}
